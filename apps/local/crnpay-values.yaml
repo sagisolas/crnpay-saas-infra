@@ -1,0 +1,49 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crnpay-saas
+spec:
+  values:
+    global:
+      controlPlaneUrl: https://crnpay.localhost:8443
+
+    tlsIssuer: local-ca
+
+    userNamespacePrefix: "crnpay-user-"
+
+    image:
+      repository: k3d-registry.localhost:5000/crnpay-saas
+      tag: latest
+
+    crnpayChart:
+      semver: "0.1.0-dev"
+      ociUrl: oci://k3d-registry.localhost:5000/charts/crnpay
+      insecureUrl: true
+
+    crnpayInstance:
+      rootDomain: crnpay.localhost
+      scheme: https
+      port: 8443
+      values:
+        image:
+          repository: oci://k3d-registry.localhost:5000/crnpy
+          tag: latest
+
+    seedIdentities: 
+      - username: dev1
+        email: dev@example.com
+        name: Alex Bespos
+        password: "123"
+      - username: dev2
+        email: dev2@example.com
+        name: Irina Shorikova
+        password: "123"
+
+    kratos:
+      kratos:
+        development: true
+        config:
+          selfservice:
+            methods:
+              password:
+                enabled: true

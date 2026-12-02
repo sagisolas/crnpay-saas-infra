@@ -1,0 +1,45 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gateway
+  namespace: infra
+spec:
+  gatewayClassName: traefik
+
+  listeners:
+    - name: root-domain
+      protocol: HTTPS
+      port: 8443
+      hostname: crnpay.example.com
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: crnpay-wildcard-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: crnpay-saas
+
+    - name: sub-domains
+      protocol: HTTPS
+      port: 8443
+      hostname: "*.crnpay.example.com"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: crnpay-wildcard-tls
+      allowedRoutes: 
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              "crnpay/crnpay-user-instance": "true"
+          
+    - name: http
+      protocol: HTTP
+      port: 8000
+      allowedRoutes:
+        namespaces:
+          from: Same

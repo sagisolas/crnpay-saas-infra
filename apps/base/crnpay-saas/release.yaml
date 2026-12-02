@@ -1,0 +1,24 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crnpay-saas
+spec:
+  targetNamespace: crnpay-saas
+  install:
+    createNamespace: true
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: crnpay-saas
+  values:
+    gateway:
+      name: gateway
+      namespace: infra
+      sectionName: root-domain
+
+    crnpayInstance:
+      values:
+        gateway:
+          name: gateway
+          namespace: infra
+          sectionName: sub-domains

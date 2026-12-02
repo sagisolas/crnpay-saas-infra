@@ -1,0 +1,9 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: crnpay-saas
+spec:
+  url: oci://k3d-registry.localhost:5000/charts/crnpay-saas
+  ref:
+    semver: "0.1.0-dev"
+  insecure: true
