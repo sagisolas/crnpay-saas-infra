@@ -19,4 +19,4 @@ jobs:
       - name: Validate manifests
         uses: fluxcd/flux-schema/actions/validate@f4ef1813dc8e5388c0f56bc16d7fe16ecfc0e023 # v0.18.0
         with:
-          envsubst: .env
+          envsubst: vars.env
