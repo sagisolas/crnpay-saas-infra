@@ -36,4 +36,4 @@ spec:
     substituteFrom:
       - kind: Secret
         name: domains
-        namespace: infra
+  

@@ -1,0 +1,12 @@
+apiVersion: schema.plugin.fluxcd.io/v1beta1
+kind: Config
+validate:
+  envsubst:
+    strict: true
+  schemaLocation:
+    - default
+    - ecosystem
+  skipKind:
+    - Secret
+  verbose: true
+  output: text
