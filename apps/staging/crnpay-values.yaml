@@ -1,0 +1,25 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crnpay-saas
+  namespace: crnpay-saas
+spec:
+  values:
+    seedIdentities: 
+      - username: test1
+        email: test1@example.com
+        name: Alex Bespos
+        password: "123"
+      - username: test2
+        email: test2@example.com
+        name: Irina Shorikova
+        password: "123"
+
+    kratos:
+      kratos:
+        development: true
+        config:
+          selfservice:
+            methods:
+              password:
+                enabled: true

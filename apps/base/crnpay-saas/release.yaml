@@ -12,6 +12,8 @@ spec:
     global:
       controlPlaneUrl: "https://${domain}:${external_port}"
 
+    userNamespacePrefix: "crnpay-user-"
+
     gateway:
       name: gateway
       namespace: infra

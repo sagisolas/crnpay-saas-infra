@@ -6,3 +6,4 @@ resources:
   - https-redirect.yaml
   - headlamp.yaml
   - certificate.yaml
+  - cluster-issuer.yaml
