@@ -23,6 +23,9 @@ spec:
       rootDomain: ${domain} # should be "${instances_domain}", but not in wildcard format
       port: ${external_port}
       values:
+        sablierUrl: "http://sablier-sablier.infra.svc.cluster.local:10000"
+        sablierSessionDuration: 24h
+
         gateway:
           name: gateway
           namespace: infra

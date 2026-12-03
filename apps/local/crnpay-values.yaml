@@ -16,6 +16,7 @@ spec:
 
     crnpayInstance:
       values:
+        sablierSessionDuration: 3m
         image:
           repository: k3d-registry.localhost:5000/crnpay
           tag: latest

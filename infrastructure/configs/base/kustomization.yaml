@@ -7,3 +7,4 @@ resources:
   - headlamp.yaml
   - certificate.yaml
   - cluster-issuer.yaml
+  - sablier.yaml

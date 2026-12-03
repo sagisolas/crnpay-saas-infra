@@ -17,5 +17,6 @@ spec:
   wait: true
   postBuild:
     substitute:
+      external_port: "8443"
       domain: "crnpay.localhost"
       instances_domain: '"*.crnpay.localhost"'
