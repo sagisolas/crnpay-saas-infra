@@ -7,7 +7,7 @@ spec:
   secretName: crnpay-wildcard-tls
   issuerRef:
     kind: ClusterIssuer
-    name: local-ca
+    name: letsencrypt
   dnsNames:
-    - "crnpay.localhost"
-    - "*.crnpay.localhost"
+    - ${domain}
+    - ${instances_domain}

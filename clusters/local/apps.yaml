@@ -15,3 +15,7 @@ spec:
   path: ./local
   prune: true
   wait: true
+  postBuild:
+    substitute:
+      domain: "crnpay.localhost"
+      instances_domain: "*.crnpay.localhost"

@@ -30,3 +30,8 @@ spec:
     name: infrastructure
   path: ./configs/local
   prune: true
+  postBuild:
+    substitute:
+      domain: "crnpay.localhost"
+      instances_domain: "*.crnpay.localhost"
+      external_port: "8443"

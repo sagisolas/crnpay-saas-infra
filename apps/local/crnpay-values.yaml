@@ -5,11 +5,6 @@ metadata:
   namespace: crnpay-saas
 spec:
   values:
-    global:
-      controlPlaneUrl: https://crnpay.localhost:8443
-
-    tlsIssuer: local-ca
-
     userNamespacePrefix: "crnpay-user-"
 
     image:
@@ -22,9 +17,7 @@ spec:
       insecureUrl: true
 
     crnpayInstance:
-      rootDomain: crnpay.localhost
       scheme: https
-      port: 8443
       values:
         image:
           repository: k3d-registry.localhost:5000/crnpay

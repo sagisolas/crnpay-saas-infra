@@ -10,7 +10,7 @@ spec:
     - name: root-domain
       protocol: HTTPS
       port: 8443
-      hostname: crnpay.example.com
+      hostname: ${domain}
       tls:
         mode: Terminate
         certificateRefs:
@@ -25,7 +25,7 @@ spec:
     - name: sub-domains
       protocol: HTTPS
       port: 8443
-      hostname: "*.crnpay.example.com"
+      hostname: ${instances_domain}
       tls:
         mode: Terminate
         certificateRefs:

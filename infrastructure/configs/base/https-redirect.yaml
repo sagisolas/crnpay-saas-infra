@@ -12,5 +12,5 @@ spec:
         - type: RequestRedirect
           requestRedirect:
             scheme: https
-            port: 8443
+            port: ${external_port}
             statusCode: 301

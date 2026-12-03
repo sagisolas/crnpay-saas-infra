@@ -5,3 +5,4 @@ resources:
   - gateway.yaml
   - https-redirect.yaml
   - headlamp.yaml
+  - certificate.yaml
