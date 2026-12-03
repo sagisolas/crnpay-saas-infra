@@ -2,6 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: crnpay-saas
+  namespace: crnpay-saas
 spec:
   values:
     global:
@@ -26,7 +27,7 @@ spec:
       port: 8443
       values:
         image:
-          repository: oci://k3d-registry.localhost:5000/crnpy
+          repository: k3d-registry.localhost:5000/crnpay
           tag: latest
 
     seedIdentities: 

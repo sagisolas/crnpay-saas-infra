@@ -2,7 +2,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
   name: headlamp
-  namespace: platform
+  namespace: infra
 spec:
   interval: 24h
   url: https://kubernetes-sigs.github.io/headlamp/
@@ -11,12 +11,11 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: headlamp
-  namespace: platform
+  namespace: infra
 spec:
-  targetNamespace: infra
+  releaseName: headlamp
   interval: 12h
   install:
-    createNamespace: true
     strategy:
       name: RetryOnFailure
   upgrade:
