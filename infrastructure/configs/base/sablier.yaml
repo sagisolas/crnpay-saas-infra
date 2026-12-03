@@ -36,3 +36,15 @@ spec:
         name: kubernetes
         auto-stop-on-startup: false
         auto-warm-externally-started: true
+      strategy:
+        dynamic:
+          default-theme: crnpay
+    extraVolumes:
+      - name: themes
+        image: 
+          reference: ghcr.io/sagisolas/crnpay-saas:sha-b8dacd8
+    extraVolumeMounts:
+      - name: themes
+        mountPath: /etc/sablier/themes
+        subPath: app/dist/sablier-theme
+        readOnly: true

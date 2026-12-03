@@ -12,3 +12,11 @@ patches:
       - op: replace
         path: /spec/issuerRef/name
         value: local-ca
+  - target:
+      kind: HelmRelease
+      name: sablier
+      namespace: infra
+    patch: |
+      - op: replace
+        path: /spec/values/extraVolumes/0/image/reference
+        value: k3d-registry.localhost:5000/crnpay-saas:latest
