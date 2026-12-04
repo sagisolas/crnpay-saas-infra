@@ -7,7 +7,7 @@ spec:
   interval: 1h
   chartRef:
     kind: OCIRepository
-    name: ${namespace_prefix:=}crnpay-saas
+    name: crnpay-saas
   values:
     global:
       controlPlaneUrl: "https://${domain}:${external_port}"
