@@ -2,7 +2,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: crnpay-saas
-  namespace: ${namespace_prefix}crnpay-saas
+  namespace: ${namespace_prefix:=}crnpay-saas
 spec:
   interval: 10m
   url: oci://ghcr.io/sagisolas/charts/crnpay-saas

@@ -2,12 +2,12 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: crnpay-saas
-  namespace: ${namespace_prefix}crnpay-saas
+  namespace: ${namespace_prefix:=}crnpay-saas
 spec:
   interval: 1h
   chartRef:
     kind: OCIRepository
-    name: ${namespace_prefix}crnpay-saas
+    name: ${namespace_prefix:=}crnpay-saas
   values:
     global:
       controlPlaneUrl: "https://${domain}:${external_port}"
