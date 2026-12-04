@@ -2,8 +2,8 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: crnpay-saas
-  namespace: crnpay-saas
+  namespace: ${namespace_prefix}crnpay-saas
 spec:
   ref:
     semver: ">=0.1.0-0"
-    semverFilter: ".*-main\\..*"
+    semverFilter: ".*-${artifact_branch:-main}\\..*"

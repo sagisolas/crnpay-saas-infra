@@ -1,0 +1,42 @@
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: github-prs
+  namespace: flux-system
+  annotations:
+    fluxcd.controlplane.io/reconcile: "enabled"
+    fluxcd.controlplane.io/reconcileEvery: "30m"
+    fluxcd.controlplane.io/reconcileTimeout: "5m"
+spec:
+  inputsFrom:
+    - apiVersion: fluxcd.controlplane.io/v1
+      kind: ResourceSetInputProvider
+      name: github-prs
+  resources:
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      metadata:
+        name: pr<< inputs.id >>-apps
+        namespace: flux-system
+      spec:
+        dependsOn:
+          - name: infra-configs
+        interval: 1h
+        retryInterval: 2m
+        timeout: 5m
+        sourceRef:
+          kind: ExternalArtifact
+          name: apps
+        path: ./staging
+        prune: true
+        wait: true
+        postBuild:
+          substitute:
+            namespace_prefix: pr<< inputs.id >>-
+            domain_prefix: pr<< inputs.id >>.temp.
+            gateway_section: pr-domain
+            artifact_branch: << regexReplaceAll "[^a-z0-9_.-]" (inputs.branch | lower | replace "/" "-") "" >>
+            external_port: "443"
+          substituteFrom:
+            - kind: Secret
+              name: domains

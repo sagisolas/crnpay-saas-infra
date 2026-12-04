@@ -2,9 +2,14 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: crnpay-saas
-  namespace: crnpay-saas
+  namespace: ${namespace_prefix}crnpay-saas
 spec:
   values:
+    global:
+      controlPlaneUrl: "https://${domain_prefix}${domain}:${external_port}"
+
+    userNamespacePrefix: "${namespace_prefix}crnpay-user-"
+
     seedIdentities: 
       - username: test1
         email: test1@example.com

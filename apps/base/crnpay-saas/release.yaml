@@ -2,12 +2,12 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: crnpay-saas
-  namespace: crnpay-saas
+  namespace: ${namespace_prefix}crnpay-saas
 spec:
   interval: 1h
   chartRef:
     kind: OCIRepository
-    name: crnpay-saas
+    name: ${namespace_prefix}crnpay-saas
   values:
     global:
       controlPlaneUrl: "https://${domain}:${external_port}"
@@ -17,10 +17,10 @@ spec:
     gateway:
       name: gateway
       namespace: infra
-      sectionName: root-domain
+      sectionName: ${gateway_section:-root-domain}
 
     crnpayInstance:
-      rootDomain: ${domain} # should be "${instances_domain}", but not in wildcard format
+      rootDomain: ${instances_domain##*.} # strip wildcard
       port: ${external_port}
       values:
         sablierUrl: "http://sablier-sablier.infra.svc.cluster.local:10000"

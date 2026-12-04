@@ -28,7 +28,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: infrastructure
-  path: ./configs/base
+  path: ./configs/staging
   prune: true
   postBuild:
     substitute:

@@ -1,0 +1,23 @@
+apiVersion: fluxcd.controlplane.io/v1
+kind: FluxInstance
+metadata:
+  name: flux
+  namespace: flux-system
+spec:
+  distribution:
+    version: "2.10.1"
+    registry: "ghcr.io/fluxcd"
+  cluster:
+    type: kubernetes
+    size: small
+  components:
+    - helm-controller
+    - kustomize-controller
+    - source-controller
+    - source-watcher
+  sync:
+    kind: GitRepository
+    interval: 10m
+    url: https://github.com/sagisolas/crnpay-saas-infra
+    ref: "refs/heads/main"
+    path: "clusters/staging"

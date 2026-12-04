@@ -1,4 +1,4 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: crnpay-saas
+  name: ${namespace_prefix}crnpay-saas
