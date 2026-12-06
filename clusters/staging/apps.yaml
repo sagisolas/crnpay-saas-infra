@@ -21,3 +21,7 @@ spec:
     substituteFrom:
       - kind: Secret
         name: domains
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age

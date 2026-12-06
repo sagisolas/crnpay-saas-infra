@@ -20,3 +20,7 @@ spec:
       external_port: "8443"
       domain: "crnpay.localhost"
       instances_domain: '"*.crnpay.localhost"'
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age

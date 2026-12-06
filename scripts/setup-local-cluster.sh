@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-k3d registry create registry.localhost --port 5050
+k3d registry create registry.localhost --port 5050 || true
 echo "Creating cluster..."
 k3d cluster create crnpay \
     --registry-use k3d-registry.localhost:5000 \
@@ -11,9 +11,12 @@ k3d cluster edit crnpay --port-add "8080:80@loadbalancer"
 k3d cluster edit crnpay --port-add "8443:443@loadbalancer"
 
 kubectl create namespace infra
+kubectl create secret generic sops-age -n flux-system --from-file=age.agekey=$HOME/.config/sops/age/keys.txt
 kubectl create secret tls mkcert-ca -n infra --cert="$(mkcert -CAROOT)/rootCA.pem" --key="$(mkcert -CAROOT)/rootCA-key.pem"
 
-echo "Installing FluxCD"
-kubectl apply -f clusters/local/flux-system/gotk-components.yaml
-kubectl -n flux-system wait deploy --all --for=condition=Available --timeout=5m
-kubectl apply -f clusters/local/flux-system/gotk-sync.yaml
+echo "Installing Flux Operator"
+helm install flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
+  --namespace flux-system \
+  --create-namespace
+
+kubectl apply -f flux-instance/local.yaml

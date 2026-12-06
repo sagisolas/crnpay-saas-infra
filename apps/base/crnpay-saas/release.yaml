@@ -14,6 +14,12 @@ spec:
 
     userNamespacePrefix: "crnpay-user-"
 
+    oidc:
+      twitch:
+        enabled: true
+        secretName: kratos-oauth-twitch
+        secretNamespace: ${namespace_prefix:=}crnpay-saas
+
     gateway:
       name: gateway
       namespace: infra
