@@ -4,8 +4,8 @@ metadata:
     name: cloudflare-api-token
     namespace: infra
 type: Opaque
-data:
-    api-token: ENC[AES256_GCM,data:6wURm06a6SZ2xUgtsmOCN/1pCIOa7BRvFkIi7PI1+UsPjz8FgtEn7v18kQGkQwf9sg5YWng=,iv:3wR3wJtae3QQb2VA58wK7C/DZSainUNNtIiVlYQffok=,tag:WB21KZkcM+/tByh7RL5J2A==,type:str]
+stringData:
+    api-token: ENC[AES256_GCM,data:HiVD3R8roP4vWw30ubfGs2d70jvPwdkZgDNkQkYJGvoUY9AgdlnS1MpmCfJH/QCPwNAt3w0=,iv:u5YmRxfQsknKNvfU79JaOHqh4n8qd8S96uW8gtK4eUI=,tag:9X2DpdPm2YRhnn2u28Vilw==,type:str]
 sops:
     age:
         - enc: |
@@ -18,6 +18,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age16yjnrleq2se8kte08m49e2l83dmrwajvnuy0uufv5rn03z9des7snttr6l
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-07T18:46:00Z"
-    mac: ENC[AES256_GCM,data:vIKqblz8cqO7S6VvTF3M3mlqTIANdCjGgrA+4Y1MDY87qaoRFmJDxryXWlez8m5UovuEe6H28NZPo0+kR+kFBHy3pghiigARoRrUietaQxLCQzC2RZyJy1XC5hUrLPRDI4+8S3juTbYveBZ8uNaY7rO6kRq3tA5ORadccbSsVC0=,iv:1pNOn+Zpz92MBiBdew4UmPE9r4ixPzpEigI7OyuKI14=,tag:D92a66UErAd9J/ohvkSbZw==,type:str]
+    lastmodified: "2026-12-07T20:03:42Z"
+    mac: ENC[AES256_GCM,data:ZlkWbgHJyHP1xyEUX8de3db484czA0z9HQAL0RGt3vruJ5R6DE+7FURTund3jBpnsce6dexcO4FyW2A3Vj/MsQIjfIIgCYOzqIoExoYryYe/intOjHKr7B5fyxWtTROoeRt7TR4XnOpf4qiTB9fZ8fiDJSz5ywK0ZJXIzTos8fc=,iv:5JuIy/lYmBmECJ+H6IfTBu8/CCnihv0bgJg7HnctfQQ=,tag:lOpAWC+20CUvP2Bb6YNlqA==,type:str]
     version: 3.13.3
