@@ -1,0 +1,15 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crnpay-saas
+  namespace: ${namespace_prefix:=}crnpay-saas
+spec:
+  values:
+    kratos:
+      kratos:
+        development: false
+        config:
+          selfservice:
+            methods:
+              password:
+                enabled: false

@@ -1,0 +1,27 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: infra-configs
+  interval: 1h
+  retryInterval: 2m
+  timeout: 5m
+  sourceRef:
+    kind: ExternalArtifact
+    name: apps
+  path: ./prod
+  prune: true
+  wait: true
+  postBuild:
+    substitute:
+      external_port: "443"
+    substituteFrom:
+      - kind: Secret
+        name: domains
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
