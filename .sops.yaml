@@ -1,4 +1,6 @@
 creation_rules:
+  - path_regex: terraform/prod/secrets/.*\.sops\..*
+    age: age147e5jhrakaxetxpnrcar9eaez2h8w0fph2xwpth2tlanvx5rn44sdxsdes
   - path_regex: (apps|infrastructure/configs)/prod/.*\.sops\.yaml$
     encrypted_regex: ^(data|stringData)$
     age: age16yjnrleq2se8kte08m49e2l83dmrwajvnuy0uufv5rn03z9des7snttr6l
