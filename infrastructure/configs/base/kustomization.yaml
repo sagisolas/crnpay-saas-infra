@@ -8,3 +8,5 @@ resources:
   - certificate.yaml
   - cluster-issuer.yaml
   - sablier.yaml
+  - victoria-metrics.yaml
+  - vmui-dashboards.yaml

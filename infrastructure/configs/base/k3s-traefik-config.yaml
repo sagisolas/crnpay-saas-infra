@@ -12,6 +12,11 @@ spec:
         allowEmptyServices: true
     gateway:
       enabled: false
+    metrics:
+      prometheus:
+        addEntryPointsLabels: true
+        addRoutersLabels: true
+        addServicesLabels: true
     experimental:
       plugins:
         sablier:

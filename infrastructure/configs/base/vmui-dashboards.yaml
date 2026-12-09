@@ -1,0 +1,80 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vmui-dashboards
+  namespace: infra
+data:
+  http.json: |
+    {
+      "title": "HTTP requests",
+      "rows": [
+        {
+          "title": "Traffic",
+          "panels": [
+            {
+              "title": "Requests per second by service",
+              "width": 6,
+              "unit": "req/s",
+              "expr": ["sum(rate(traefik_service_requests_total[5m])) by (service)"],
+              "alias": ["{{service}}"]
+            },
+            {
+              "title": "Requests per second by status code",
+              "width": 6,
+              "unit": "req/s",
+              "expr": ["sum(rate(traefik_service_requests_total[5m])) by (code)"],
+              "alias": ["{{code}}"]
+            }
+          ]
+        },
+        {
+          "title": "Errors",
+          "panels": [
+            {
+              "title": "5xx error ratio by service",
+              "width": 6,
+              "expr": ["sum(rate(traefik_service_requests_total{code=~\"5..\"}[5m])) by (service) / sum(rate(traefik_service_requests_total[5m])) by (service)"],
+              "alias": ["{{service}}"]
+            },
+            {
+              "title": "4xx requests per second by service",
+              "width": 6,
+              "unit": "req/s",
+              "expr": ["sum(rate(traefik_service_requests_total{code=~\"4..\"}[5m])) by (service)"],
+              "alias": ["{{service}}"]
+            }
+          ]
+        },
+        {
+          "title": "Latency",
+          "panels": [
+            {
+              "title": "p95 latency by service",
+              "width": 6,
+              "unit": "s",
+              "expr": ["histogram_quantile(0.95, sum(rate(traefik_service_request_duration_seconds_bucket[5m])) by (service, le))"],
+              "alias": ["{{service}}"]
+            },
+            {
+              "title": "p50 latency by service",
+              "width": 6,
+              "unit": "s",
+              "expr": ["histogram_quantile(0.5, sum(rate(traefik_service_request_duration_seconds_bucket[5m])) by (service, le))"],
+              "alias": ["{{service}}"]
+            }
+          ]
+        },
+        {
+          "title": "Routes",
+          "panels": [
+            {
+              "title": "Requests per second by router",
+              "width": 12,
+              "unit": "req/s",
+              "expr": ["sum(rate(traefik_router_requests_total[5m])) by (router)"],
+              "alias": ["{{router}}"]
+            }
+          ]
+        }
+      ]
+    }
